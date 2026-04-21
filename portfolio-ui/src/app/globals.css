@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050505;
+  --foreground: #ededed;
+  --cyan: #00f5ff;
+  --violet: #7B2FFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.neon-border-cyan {
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+}
+
+.neon-border-violet {
+  border: 1px solid var(--violet);
+  box-shadow: 0 0 15px var(--violet);
+}
+
+.neon-text-cyan {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 245, 255, 0.7);
+}
+
+.neon-text-violet {
+  color: var(--violet);
+  text-shadow: 0 0 10px rgba(123, 47, 255, 0.7);
+}
+
+.terminal-link {
+  font-family: var(--font-jetbrains);
+  color: var(--cyan);
+  position: relative;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.terminal-link:hover {
+  text-shadow: 0 0 8px var(--cyan);
+}
+
+.terminal-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--cyan);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.terminal-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Glitch Effect */
+.glitch {
+  position: relative;
+  color: white;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--violet);
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--cyan);
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(69px, 9999px, 80px, 0); }
+  20% { clip: rect(2px, 9999px, 14px, 0); }
+  40% { clip: rect(55px, 9999px, 48px, 0); }
+  60% { clip: rect(98px, 9999px, 10px, 0); }
+  80% { clip: rect(10px, 9999px, 93px, 0); }
+  100% { clip: rect(29px, 9999px, 66px, 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(32px, 9999px, 14px, 0); }
+  40% { clip: rect(75px, 9999px, 48px, 0); }
+  60% { clip: rect(18px, 9999px, 20px, 0); }
+  80% { clip: rect(60px, 9999px, 83px, 0); }
+  100% { clip: rect(9px, 9999px, 46px, 0); }
+}

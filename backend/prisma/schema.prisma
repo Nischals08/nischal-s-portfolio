@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db" // Changed to explicit SQLite file path
+}
+
+model ContactMessage {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String
+  subject      String?
+  message      String
+  previousHash String   // Links to the previous block's hash
+  hash         String   @unique // Hash of the current message details + previousHash
+  timestamp    DateTime @default(now())
+}
